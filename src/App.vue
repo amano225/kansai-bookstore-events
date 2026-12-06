@@ -43,16 +43,13 @@ const visibleEvents = computed(() =>
     .sort((a, b) => `${a.date} ${a.startTime}`.localeCompare(`${b.date} ${b.startTime}`)),
 )
 
-const lastCheckedAt = computed(() =>
-  allEvents.map((event) => event.checkedAt).sort().at(-1) ?? '',
-)
-const updatedAt = computed(() =>
+const checkedAt = computed(() =>
   new Intl.DateTimeFormat('ja-JP', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
     timeZone: 'Asia/Tokyo',
-  }).format(new Date(`${site.updatedAt}T12:00:00+09:00`)),
+  }).format(new Date(`${site.checkedAt}T12:00:00+09:00`)),
 )
 
 function formatDate(date: string): string {
@@ -75,7 +72,7 @@ function formatTime(event: BookstoreEvent): string {
       <p class="eyebrow">KANSAI BOOKSTORE EVENTS</p>
       <h1>関西書店イベント</h1>
       <p class="lead">大阪から日帰りできる書店イベント・読書イベントを、公式情報へのリンクと一緒にまとめています。</p>
-      <p class="updated">最終更新日：{{ updatedAt }} ／ 情報確認日：{{ lastCheckedAt }} ／ 掲載 {{ visibleEvents.length }} 件</p>
+      <p class="updated">情報確認日：{{ checkedAt }} ／ 掲載 {{ visibleEvents.length }} 件</p>
     </header>
 
     <section class="filters" aria-label="イベントの絞り込み">
