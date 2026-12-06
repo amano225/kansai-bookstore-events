@@ -1,0 +1,1 @@
+{"dependencies":{"vue":"latest"},"devDependencies":{"@types/node":"^26.6.11","@vitejs/plugin-vue":"latest","typescript":"latest","vite":"latest","vue-tsc":"latest"},"name":"kansai-bookstore-events","private":true,"scripts":{"build":"vue-tsc --noEmit && vite build","dev":"vite","preview":"vite preview","typecheck":"vue-tsc --noEmit"},"type":"module","version":"0.1.0"}
